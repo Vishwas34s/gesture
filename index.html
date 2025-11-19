@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Air Gesture IFrame</title>
+  <style>
+    html,body{height:100%;margin:0;background:transparent;font-family:system-ui}
+    #panel{position:fixed;left:12px;top:12px;z-index:999999;background:#fff;padding:8px;border-radius:8px;border:1px solid #eee;box-shadow:0 6px 20px rgba(0,0,0,0.08)}
+    #preview{position:fixed;right:12px;top:12px;z-index:999999;display:none}
+    #webcam{width:320px;height:240px;transform:scaleX(-1);display:block}
+    #overlay{position:absolute;left:0;top:0;width:320px;height:240px;pointer-events:none}
+    .dot{position:fixed;width:18px;height:18px;border-radius:50%;background:#16a34a;border:2px solid #fff;transform:translate(-50%,-50%);box-shadow:0 8px 20px rgba(22,163,74,0.18);display:none;z-index:999999}
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <button id="stopBtn">Stop</button>
+    <span id="status">idle</span>
+  </div>
+
+  <div id="preview">
+    <video id="webcam" autoplay playsinline muted></video>
+    <canvas id="overlay" width="320" height="240"></canvas>
+  </div>
+
+  <!-- fingertip dots that will be positioned relative to the iframe viewport -->
+  <div id="dot1" class="dot"></div>
+  <div id="dot2" class="dot"></div>
+
+  <!-- MediaPipe libraries from CDN (allowed on your hosted page) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+
+  <!-- main gesture engine (hosted alongside iframe.html) -->
+  <script src="gesture_app.js"></script>
+</body>
+</html>
